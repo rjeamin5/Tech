@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technolozic — Digital Marketing &amp; Web Design, Chittagong</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1330;
+    --bg-alt:#151A3A;
+    --panel:#1B2147;
+    --text:#EDEFF7;
+    --text-muted:#8D93B5;
+    --amber:#F2A93B;
+    --teal:#2DD4BF;
+    --line:rgba(237,239,247,0.12);
+    --line-strong:rgba(237,239,247,0.22);
+    --radius:14px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px;
+    background:var(--teal);
+    border-radius:50%;
+    box-shadow:0 0 0 4px rgba(45,212,191,0.18);
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--text);
+  }
+  h2{font-size:clamp(28px,4vw,42px); line-height:1.15;}
+  h3{font-size:20px;}
+  p{color:var(--text-muted);}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+  .btn-primary{
+    background:linear-gradient(135deg, var(--amber), #E8901C);
+    color:#1A1204;
+    box-shadow:0 8px 24px -8px rgba(242,169,59,0.55);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 28px -8px rgba(242,169,59,0.7);}
+  .btn-ghost{
+    border-color:var(--line-strong);
+    color:var(--text);
+    background:rgba(255,255,255,0.02);
+  }
+  .btn-ghost:hover{border-color:var(--teal); background:rgba(45,212,191,0.06);}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(15,19,48,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:18px 28px;}
+  .logo{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:-0.01em;
+    display:flex; align-items:center; gap:9px;
+  }
+  .logo-mark{
+    width:26px; height:26px;
+    border-radius:7px;
+    background:linear-gradient(135deg, var(--teal), var(--amber));
+    position:relative;
+    flex-shrink:0;
+  }
+  .logo-mark::after{
+    content:'';
+    position:absolute; inset:6px;
+    background:var(--bg);
+    border-radius:3px;
+  }
+  .navlinks{display:flex; gap:32px; font-size:14.5px; font-weight:500;}
+  .navlinks a{color:var(--text-muted); transition:color .15s;}
+  .navlinks a:hover{color:var(--text);}
+  .nav-cta{display:flex; align-items:center; gap:18px;}
+  .nav-phone{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--text-muted);
+    display:flex; align-items:center; gap:6px;
+  }
+  .menu-toggle{display:none; background:none; border:none; color:var(--text); font-size:24px; cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:110px 0 90px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; top:-200px; right:-150px;
+    width:600px; height:600px;
+    background:radial-gradient(circle, rgba(45,212,191,0.14), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+    position:relative;
+  }
+  .hero h1{
+    font-size:clamp(36px,5.2vw,58px);
+    line-height:1.08;
+    margin:20px 0 22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg, var(--amber), var(--teal));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    font-size:17.5px;
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px;}
+  .hero-meta{
+    display:flex; gap:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--text-muted);
+    flex-wrap:wrap;
+  }
+  .hero-meta strong{color:var(--text); display:block; font-family:'Space Grotesk',sans-serif; font-size:15px; margin-bottom:2px;}
+
+  /* Signal pulse visual */
+  .pulse-panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px 24px 22px;
+    position:relative;
+  }
+  .pulse-panel-head{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--text-muted);
+  }
+  .pulse-dot-row{display:flex; gap:6px;}
+  .pulse-dot-row span{width:8px; height:8px; border-radius:50%; background:var(--line-strong);}
+  .pulse-svg{width:100%; height:150px; display:block;}
+  .pulse-path{
+    fill:none;
+    stroke:url(#pulseGrad);
+    stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:900;
+    stroke-dashoffset:900;
+    animation:draw 2.6s ease forwards 0.3s;
+  }
+  .pulse-dot{
+    animation:pop 2.6s ease forwards 0.3s;
+    opacity:0;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes pop{ 0%,70%{opacity:0;} 85%{opacity:1;} 100%{opacity:1;} }
+  .pulse-stats{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:14px; margin-top:20px;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+  }
+  .pulse-stats div{text-align:left;}
+  .pulse-stats .num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:20px; font-weight:600; color:var(--text);
+  }
+  .pulse-stats .lab{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; color:var(--text-muted);
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+
+  /* ---------- Section shared ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .section-head h2{margin-top:14px;}
+  .section-head p{margin-top:14px; font-size:16px;}
+
+  /* ---------- Services ---------- */
+  .services{border-bottom:1px solid var(--line); background:var(--bg-alt);}
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .service-card{
+    background:var(--bg-alt);
+    padding:32px 28px;
+    transition:background .2s ease;
+    position:relative;
+  }
+  .service-card:hover{background:var(--panel);}
+  .service-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--amber);
+    margin-bottom:16px;
+    display:block;
+  }
+  .service-card h3{margin-bottom:10px;}
+  .service-card p{font-size:14.5px;}
+  .service-tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;}
+  .service-tags span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--teal);
+    background:rgba(45,212,191,0.08);
+    border:1px solid rgba(45,212,191,0.2);
+    padding:4px 9px;
+    border-radius:6px;
+  }
+
+  /* ---------- Process ---------- */
+  .process-line{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+    margin-top:10px;
+  }
+  .process-line::before{
+    content:'';
+    position:absolute;
+    top:19px; left:0; right:0;
+    height:1px;
+    background:repeating-linear-gradient(90deg, var(--line-strong) 0 8px, transparent 8px 14px);
+    z-index:0;
+  }
+  .process-step{position:relative; z-index:1;}
+  .step-marker{
+    width:38px; height:38px;
+    border-radius:50%;
+    background:var(--bg);
+    border:1px solid var(--line-strong);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--amber);
+    margin-bottom:20px;
+  }
+  .process-step h3{font-size:17px; margin-bottom:8px;}
+  .process-step p{font-size:14px;}
+
+  /* ---------- Why / values ---------- */
+  .why{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .why-card{padding:30px 24px; border-right:1px solid var(--line);}
+  .why-card:last-child{border-right:none;}
+  .why-card h3{font-size:16px; margin-bottom:8px;}
+  .why-card p{font-size:13.5px;}
+  .why-icon{
+    width:34px; height:34px;
+    border-radius:9px;
+    background:rgba(242,169,59,0.12);
+    color:var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    margin-bottom:16px;
+  }
+
+  /* ---------- Testimonial ---------- */
+  .testi{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:44px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:28px;
+    align-items:center;
+  }
+  .testi-quote-mark{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:64px;
+    color:var(--amber);
+    line-height:1;
+  }
+  .testi p.quote{font-size:19px; color:var(--text); font-family:'Space Grotesk', sans-serif; font-weight:500; line-height:1.5;}
+  .testi-who{margin-top:18px; font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--text-muted);}
+  .testi-note{font-size:12px; color:var(--text-muted); margin-top:26px; opacity:0.7;}
+
+  /* ---------- Contact ---------- */
+  .contact{border-top:1px solid var(--line);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .contact-list{display:flex; flex-direction:column; gap:22px; margin-top:30px;}
+  .contact-item{display:flex; gap:16px; align-items:flex-start;}
+  .contact-icon{
+    width:40px; height:40px; flex-shrink:0;
+    border-radius:10px;
+    background:rgba(45,212,191,0.1);
+    border:1px solid rgba(45,212,191,0.25);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--teal);
+  }
+  .contact-item .label{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;}
+  .contact-item .value{font-family:'Space Grotesk', sans-serif; font-size:16px; color:var(--text);}
+
+  .form-panel{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:32px;
+  }
+  .form-row{margin-bottom:18px;}
+  .form-row label{
+    display:block; font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--text-muted);
+    text-transform:uppercase; letter-spacing:0.05em;
+    margin-bottom:8px;
+  }
+  .form-row input, .form-row textarea, .form-row select{
+    width:100%;
+    background:var(--bg);
+    border:1px solid var(--line-strong);
+    border-radius:8px;
+    padding:12px 14px;
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-size:14.5px;
+  }
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus{
+    outline:none; border-color:var(--teal);
+    box-shadow:0 0 0 3px rgba(45,212,191,0.14);
+  }
+  .form-row textarea{resize:vertical; min-height:100px;}
+  .form-submit{width:100%; justify-content:center; margin-top:6px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0;
+  }
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .footer-row .logo{font-size:16px;}
+  .footer-links{display:flex; gap:24px; font-size:13.5px; color:var(--text-muted);}
+  .footer-links a:hover{color:var(--text);}
+  .footer-copy{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-muted);}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:920px){
+    .navlinks, .nav-phone{display:none;}
+    .menu-toggle{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .why-card{border-right:none; border-bottom:1px solid var(--line);}
+    .process-line{grid-template-columns:repeat(2,1fr); row-gap:36px;}
+    .process-line::before{display:none;}
+    .contact-grid{grid-template-columns:1fr; gap:40px;}
+    .testi{grid-template-columns:1fr; text-align:left;}
+  }
+  @media (max-width:560px){
+    .service-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .process-line{grid-template-columns:1fr;}
+    .hero-actions{flex-direction:column; align-items:stretch;}
+    .hero-meta{gap:18px;}
+    .pulse-stats{grid-template-columns:1fr 1fr 1fr; gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a href="#top" class="logo"><span class="logo-mark"></span>Technolozic</a>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <span class="nav-phone">📞 +880 1747-343953</span>
+      <a href="#contact" class="btn btn-primary" style="padding:11px 20px; font-size:14px;">Start a Project</a>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Chittagong, Bangladesh — Digital Agency</span>
+      <h1>Marketing and websites that get <em>found, clicked, and bought.</em></h1>
+      <p class="lead">Technolozic designs fast websites and runs digital marketing campaigns for businesses that want real customers, not just traffic — built and managed from Chittagong, for clients anywhere.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Start a Project →</a>
+        <a href="#services" class="btn btn-ghost">See What We Do</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>Website Design</strong>Fast, mobile-first builds</div>
+        <div><strong>Digital Marketing</strong>SEO, ads, social</div>
+        <div><strong>Based Locally</strong>Chittagong-rooted team</div>
+      </div>
+    </div>
+
+    <div class="pulse-panel reveal">
+      <div class="pulse-panel-head">
+        <span>SIGNAL_OUTPUT.LIVE</span>
+        <div class="pulse-dot-row"><span></span><span></span><span></span></div>
+      </div>
+      <svg class="pulse-svg" viewBox="0 0 400 150" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="pulseGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#F2A93B"/>
+            <stop offset="100%" stop-color="#2DD4BF"/>
+          </linearGradient>
+        </defs>
+        <path class="pulse-path" d="M0,100 L40,100 L60,60 L80,120 L100,40 L120,100 L160,100 L180,70 L200,100 L240,100 L260,20 L280,110 L300,100 L340,100 L360,55 L380,100 L400,100"/>
+        <circle class="pulse-dot" cx="260" cy="20" r="4" fill="#F2A93B"/>
+        <circle class="pulse-dot" cx="360" cy="55" r="4" fill="#2DD4BF"/>
+      </svg>
+      <div class="pulse-stats">
+        <div><div class="num">SEO</div><div class="lab">Search Visibility</div></div>
+        <div><div class="num">PPC</div><div class="lab">Paid Reach</div></div>
+        <div><div class="num">UX</div><div class="lab">Site Conversion</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2>Everything a growing brand needs online.</h2>
+      <p>Pick one service or all of them — we build the pieces to work together, not as disconnected one-off jobs.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <h3>Website Design &amp; Development</h3>
+        <p>Custom, responsive websites built for speed and clarity — no bloated templates, no slow load times.</p>
+        <div class="service-tags"><span>Responsive</span><span>CMS</span><span>Fast Load</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <h3>Digital Marketing</h3>
+        <p>SEO, paid ads, and social media strategy focused on measurable growth, not vanity metrics.</p>
+        <div class="service-tags"><span>SEO</span><span>PPC</span><span>Social Ads</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <h3>Branding &amp; Graphic Design</h3>
+        <p>Logos, brand systems, and visual identity that make your business memorable and consistent.</p>
+        <div class="service-tags"><span>Logo</span><span>Identity</span><span>Print</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <h3>E-commerce Solutions</h3>
+        <p>Online stores that make it easy for customers to browse, trust, and check out — on any device.</p>
+        <div class="service-tags"><span>Storefront</span><span>Payments</span><span>Inventory</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">05</span>
+        <h3>App Development</h3>
+        <p>Web and mobile apps built around what your users actually need to do, nothing extra.</p>
+        <div class="service-tags"><span>iOS</span><span>Android</span><span>Web App</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">06</span>
+        <h3>Content &amp; Copywriting</h3>
+        <p>Website copy, blog content, and campaign messaging written to be read — and to convert.</p>
+        <div class="service-tags"><span>SEO Copy</span><span>Blog</span><span>Ad Copy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How We Work</span>
+      <h2>Four steps, start to launch.</h2>
+      <p>No black box. You know what's happening at every stage of your project.</p>
+    </div>
+    <div class="process-line">
+      <div class="process-step reveal">
+        <div class="step-marker">01</div>
+        <h3>Discover</h3>
+        <p>We learn your business, your customers, and what "success" actually looks like for you.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-marker">02</div>
+        <h3>Strategy</h3>
+        <p>We map out the site structure, marketing channels, and timeline before touching design.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-marker">03</div>
+        <h3>Build</h3>
+        <p>Design and development happen together, with check-ins so there are no surprises.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-marker">04</div>
+        <h3>Launch &amp; Grow</h3>
+        <p>We launch, monitor performance, and keep optimizing based on real data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Technolozic</span>
+      <h2>Built like an in-house team, priced like an agency shouldn't be.</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-icon">D</div>
+        <h3>Direct Communication</h3>
+        <p>You talk to the people doing the work — no account-manager relay chain.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">T</div>
+        <h3>Transparent Pricing</h3>
+        <p>Clear quotes before we start. No hidden fees added mid-project.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">L</div>
+        <h3>Local + Reachable</h3>
+        <p>Based in Chittagong, easy to meet, easy to call, easy to hold accountable.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">G</div>
+        <h3>Growth-Focused</h3>
+        <p>Every deliverable is judged by one question: does this help you get more customers?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="testi reveal">
+      <div class="testi-quote-mark">"</div>
+      <div>
+        <p class="quote">This space is ready for your first client story — a short quote about the results you delivered works better here than generic praise.</p>
+        <div class="testi-who">— Add your client's name, role, and business</div>
+        <div class="testi-note">Placeholder — replace with a real client testimonial once available.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Get In Touch</span>
+      <h2 style="margin-top:14px;">Let's build something that grows.</h2>
+      <p style="margin-top:14px; font-size:16px;">Tell us about your business and what you're trying to achieve. We'll get back to you within one business day.</p>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="label">Phone</div>
+            <div class="value">+880 1747-343953</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="label">Email</div>
+            <div class="value">info@technolozic.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="label">Address</div>
+            <div class="value">Chittagong, Bangladesh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="form-panel reveal" id="contactForm">
+      <div class="form-row">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your name" required>
+      </div>
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@company.com" required>
+      </div>
+      <div class="form-row">
+        <label for="service">Service Interested In</label>
+        <select id="service">
+          <option>Website Design &amp; Development</option>
+          <option>Digital Marketing</option>
+          <option>Branding &amp; Graphic Design</option>
+          <option>E-commerce Solutions</option>
+          <option>App Development</option>
+          <option>Content &amp; Copywriting</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us about your project..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <a href="#top" class="logo"><span class="logo-mark"></span>Technolozic</a>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Technolozic. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Contact form (front-end only demo)
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const originalText = btn.textContent;
+    btn.textContent = 'Message Sent ✓';
+    btn.style.opacity = '0.8';
+    setTimeout(()=>{ btn.textContent = originalText; btn.style.opacity = '1'; form.reset(); }, 2200);
+  });
+
+  // Mobile menu (simple toggle to full nav links list)
+  const toggle = document.querySelector('.menu-toggle');
+  toggle.addEventListener('click', ()=>{
+    const links = document.querySelector('.navlinks');
+    const open = links.style.display === 'flex';
+    links.style.display = open ? 'none' : 'flex';
+    links.style.cssText += open ? '' : 'position:absolute; top:64px; left:0; right:0; background:#0F1330; flex-direction:column; padding:20px 28px; gap:16px; border-bottom:1px solid var(--line);';
+  });
+</script>
+
+</body>
+</html>
